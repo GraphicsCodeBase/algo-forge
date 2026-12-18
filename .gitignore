@@ -1,0 +1,18 @@
+# Build output
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+
+# Compiled artifacts
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
