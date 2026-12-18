@@ -7,14 +7,31 @@
 
 class Solution {
 public:
-    // Paste the method signature from LeetCode's code editor here.
+    bool hasDuplicate(vector<int>& nums) {
+        
+    std::unordered_set<int> seen;
+        for (int num : nums) {
+            if (seen.find(num) != seen.end()) {
+                return true;  // Duplicate found
+            }
+            seen.insert(num);
+        }
+        return false;  // No duplicates found
+    }
 };
 
 int main() {
     [[maybe_unused]] Solution s;
 
-    // Copy the examples from the problem statement, then add your own edge cases:
-    // check("example 1", s.method(args), expected);
+    vector<int> a = {1, 2, 3, 1};
+    vector<int> b = {1, 2, 3, 4};
+    vector<int> c = {1, 1, 1, 3, 3, 4, 3, 2, 4, 2};
+    vector<int> one = {7};
+
+    check("example 1", s.hasDuplicate(a), true);
+    check("example 2", s.hasDuplicate(b), false);
+    check("example 3", s.hasDuplicate(c), true);
+    check("single element", s.hasDuplicate(one), false);
 
     return summary();
 }
