@@ -18,7 +18,9 @@ algo-forge/
 ├── data/neetcode150.csv   # the problem list (id, title, slug, category, difficulty)
 ├── include/lc.hpp         # LeetCode env (std headers, ListNode, TreeNode) + test helpers
 ├── templates/             # starting solution.cpp + NOTES.md for each problem
+├── forge.cmd              # launches the interactive menu (scripts/forge.ps1)
 ├── scripts/
+│   ├── forge.ps1          # menu: number -> create, open in VS Code, build, test
 │   ├── new.ps1            # create a problem folder
 │   ├── run.ps1            # build + run a problem's local tests
 │   └── progress.ps1       # regenerate PROGRESS.md
@@ -30,6 +32,24 @@ algo-forge/
 ```
 
 Categories follow the NeetCode roadmap order: Arrays & Hashing → Two Pointers → Sliding Window → Stack → Binary Search → Linked List → Trees → Tries → Heap → Backtracking → Graphs → Advanced Graphs → 1-D DP → 2-D DP → Greedy → Intervals → Math & Geometry → Bit Manipulation.
+
+## Quick start: the menu
+
+```powershell
+.\forge          # open the menu
+.\forge 242      # jump straight to problem 242
+```
+
+Type a problem number and the menu creates its folder if needed, opens `solution.cpp` in VS Code, builds it and runs the tests. Then:
+
+| Key | Does |
+|---|---|
+| `<number>` | Open + build + test that problem |
+| Enter | Open the next unfinished problem (NeetCode order) |
+| `r` | Rebuild and rerun the current problem's tests (use this while coding) |
+| `l` | Open the problem's LeetCode page in the browser |
+| `p` | Regenerate PROGRESS.md |
+| `q` | Quit |
 
 ## Workflow (per problem)
 
